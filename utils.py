@@ -2,12 +2,14 @@ import math
 # investigamos la velocidad promedio de un avion comercial y colocamos la maxima, 
 # agregamos velocidad estandar del auto 
 
-velocidad_avion = 950 
-velocidad_auto = 100
+VELOCIDAD_AVION = 950 
+VELOCIDAD_AUTO = 100
 km_x_millas = 0.621371  #creamos una variable para convertir km a millas 
 
-#Creamos la funcion para calcular la distancia de dos ciudades usando la formula de Haversine
+
 def calcular_distancia(lat1=40.4168, lon1=-3.7038, lat2=48.8566, lon2=2.3522):
+    """Creamos la funcion para calcular la distancia de dos ciudades usando la formula de Haversine"""
+     
     # Convertimos las coordenadas de grados a radianes
     lat1_rad = math.radians(lat1)
     lon1_rad = math.radians(lon1)
@@ -28,16 +30,19 @@ def calcular_distancia(lat1=40.4168, lon1=-3.7038, lat2=48.8566, lon2=2.3522):
     #Guardamos el resultado con el return
     return distancia_km
 
-# creamos la funcion para calcular de km a millas 
+
 def km_a_millas(distancia_km):
+    """Creamos la funcion para calcular de km a millas """
     return distancia_km * km_x_millas
 
-#creamos otra funcion para calcular el tiempo de viaje  
+
 def calcular_tiempo_viaje(distancia_km, velocidad): 
+    """Creamos otra funcion para calcular el tiempo de viaje """
     return distancia_km / velocidad
 
-# creamos funcion para darle formato al tiempo en horas y minutos 
 def formatear_tiempo(horas):
+    """Creamos funcion para darle formato al tiempo en horas y minutos """
+
     """
     Convierte horas decimales a texto 'X h Y min'.
 
@@ -55,8 +60,8 @@ if __name__ == "__main__":
     resultado = calcular_distancia()
     print(f"{resultado:.2f} km.")
 
-    tiempo_avion = calcular_tiempo_viaje(resultado, velocidad_avion)
-    tiempo_auto = calcular_tiempo_viaje(resultado, velocidad_auto)
+    tiempo_avion = calcular_tiempo_viaje(resultado, VELOCIDAD_AVION)
+    tiempo_auto = calcular_tiempo_viaje(resultado, VELOCIDAD_AUTO)
 
     print(f"Tiempo estimado en avión: {formatear_tiempo(tiempo_avion)}")
     print(f"Tiempo estimado en auto: {formatear_tiempo(tiempo_auto)}")

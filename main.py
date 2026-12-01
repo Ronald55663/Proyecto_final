@@ -13,8 +13,8 @@ from utils import (
     calcular_tiempo_viaje,
     formatear_tiempo,
     km_a_millas,
-    velocidad_auto,
-    velocidad_avion,
+    VELOCIDAD_AVION,
+    VELOCIDAD_AUTO,
 )
 
 
@@ -27,7 +27,7 @@ print("Gracias, vales mil nunca cambies.\n")
 def mostrar_menu(unidad_actual):
     """Creamos la funcion para mostrar el menu de opciones """  
 
-    print("\n***MENU DE OPCIONES***")
+    print("\n*** MENU DE OPCIONES ***")
     print("1. Calcular la distancia y tiempo entre dos ciudades")
     print("2. Calcular diferencia horaria entre dos ciudades")
     print("3. Calcular múltiples destinos desde un origen")
@@ -43,7 +43,7 @@ def pedir_unidad():
         unidad = input("Que unidad quieres usar? (km/millas): ").strip().lower() #.strip para quitar espacios y .lower para pasar a minusculas.
         #Se crea un if para validar que la unidad ingresada sea valida y si no lo es, le pide al usuario que vuelva a intentar
         if unidad in ["km", "kilómetros", "kilometros"]:
-            return "Kilometros"
+            return "Km"
         elif unidad in  ["millas", "mi"]:
             return "millas"
         else:
@@ -96,14 +96,14 @@ def mostrar_resumen(origen, destino, distancia_km, unidad_preferida):
     distancia_mi = km_a_millas(distancia_km)
 
     # Calculamos tiempos en horas decimales y los pasamos a formato "X h YY min"
-    horas_avion = calcular_tiempo_viaje(distancia_km, velocidad_avion)
-    horas_auto = calcular_tiempo_viaje(distancia_km, velocidad_auto)
+    horas_avion = calcular_tiempo_viaje(distancia_km, VELOCIDAD_AVION)
+    horas_auto = calcular_tiempo_viaje(distancia_km, VELOCIDAD_AUTO)
     tiempo_avion_txt = formatear_tiempo(horas_avion)
     tiempo_auto_txt = formatear_tiempo(horas_auto)
 
     # Mostramos primero la unidad preferida del usuario y también la equivalencia
     if unidad_preferida == "millas":
-        texto_distancia = f"{distancia_mi:,.2f} millas  ({distancia_km:,.2f} km)"
+        texto_distancia = f"{distancia_mi:,.2f} millas  ({distancia_km:,.2f} km)" # , separa los miles | .2f redondea a 2 decimales | f formatea el numero a decimal estandar
     else:
         texto_distancia = f"{distancia_km:,.2f} km  ({distancia_mi:,.2f} millas)"
 
@@ -111,9 +111,9 @@ def mostrar_resumen(origen, destino, distancia_km, unidad_preferida):
     print(f"Origen:   {origen.nombre}, {origen.pais} " f"({origen.latitud:.4f}, {origen.longitud:.4f})")
     print(f"Destino:  {destino.nombre}, {destino.pais} " f"({destino.latitud:.4f}, {destino.longitud:.4f})\n")
     print(f"Distancia en línea recta: {texto_distancia}\n")
-    print(f"Tiempo estimado en avión ({int(velocidad_avion)} km/h):  {tiempo_avion_txt}")
-    print(f"Tiempo estimado en auto  ({int(velocidad_auto)} km/h):   {tiempo_auto_txt}\n")
-    print("- La distancia es una aproximación en línea recta.")
+    print(f"Tiempo estimado en avión ({int(VELOCIDAD_AVION)} km/h):  {tiempo_avion_txt}")
+    print(f"Tiempo estimado en auto  ({int(VELOCIDAD_AUTO)} km/h):   {tiempo_auto_txt}\n")
+    print("*** La distancia es una aproximación en línea recta. ***")
     print("=======================================")
 
 
@@ -123,6 +123,8 @@ def calcular_viaje(unidad_preferida):
     # Pedimos origen y destino (ciudad y país) validando que no estén vacíos
     ciudad_origen = pedir_ciudad("origen")
     pais_origen = pedir_pais("origen")
+
+    print() #Print vacio solo por estetics
 
     ciudad_destino = pedir_ciudad("destino")
     pais_destino = pedir_pais("destino")
@@ -153,6 +155,7 @@ def calcular_viaje(unidad_preferida):
         datos_origen["lon"],
         datos_origen.get("timezone", "UTC"),
     )
+
     destino = Ciudad(
         datos_destino["nombre"],
         datos_destino["pais"],
@@ -182,6 +185,7 @@ def extension_diferencia_horaria():
 
     ciudad_origen = pedir_ciudad("origen")
     pais_origen = pedir_pais("origen")
+    print() #Print vacio solo por estetica
     ciudad_destino = pedir_ciudad("destino")
     pais_destino = pedir_pais("destino")
 
@@ -306,7 +310,7 @@ def extension_destinos_multiples(unidad_actual):
 
             distancia_km = origen.distancia_a(destino)
             destinos_calculados.append((destino, distancia_km))
-            print(f"Agregado: {destino.nombre}, {destino.pais} ({distancia_km:.2f} km).")
+            print(f"***Agregado: {destino.nombre}, {destino.pais} ({distancia_km:.2f} km).")
         except ConnectionError as error:
             # Si falla la red en un destino puntual, avisamos y seguimos con los demás
             print(f"Destino omitido por error de red en '{entrada_destino}': {error}")
@@ -329,14 +333,13 @@ def extension_destinos_multiples(unidad_actual):
         else:
             texto_distancia = f"{distancia_km:.2f} km"
 
-        t_avion = formatear_tiempo(calcular_tiempo_viaje(distancia_km, velocidad_avion))
-        t_auto = formatear_tiempo(calcular_tiempo_viaje(distancia_km, velocidad_auto))
+        t_avion = formatear_tiempo(calcular_tiempo_viaje(distancia_km, VELOCIDAD_AVION))
+        t_auto = formatear_tiempo(calcular_tiempo_viaje(distancia_km, VELOCIDAD_AUTO))
         print(f"{indice}. {destino.nombre}, {destino.pais} -> {texto_distancia} | Avión: {t_avion} | Auto: {t_auto}")
 
 def main():
     """Ejecuta el ciclo principal del menú interactivo de la aplicación."""
 
-    
     # la bienvenida se imprime una sola vez al inicio del programa.
     print("*** Calculadora de Distancias ***")
 
@@ -346,7 +349,8 @@ def main():
     # Bucle principal del menú hasta que el usuario elija salir
     while True:
         mostrar_menu(unidad_preferida)
-        opcion = input("Elige una opción: ").strip()
+        opcion = input("\nElige una opción: ").strip()
+        print()  # Print vacio solo por estetica
 
         if opcion == "1":
             try:
@@ -365,10 +369,11 @@ def main():
             except Exception as error:
                 print(f"Ocurrió un error inesperado en destinos múltiples: {error}")
         elif opcion == "4":
-            unidad_preferida = pedir_unidad()
+            unidad_preferida = pedir_unidad() #Llama a pedir_unidad(), que devuelve "Kilometros" o "millas", y guarda ese valor en unidad_preferida.
             print(f"Unidad actualizada a: {unidad_preferida}")
         elif opcion == "5":
-            print("¡Gracias por usar nuestro programa! ¡Esperamos sea de tu agrado!")
+            print("\n¡Gracias por usar nuestro programa! ¡Esperamos sea de tu agrado!")
+            print()#Print vacio solo por estetica (Para que se despegue de la ruta)
             break
         else:
             print("Opción inválida. Por favor, elige 1, 2, 3, 4 o 5.")

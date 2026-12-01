@@ -89,7 +89,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-# Pruebas rápidas del módulo
-print(obtener_coordenadas("Salt Lake City", "Estados Unidos"))
-print(obtener_coordenadas("Barquisimeto", "Venezuela"))
-print(obtener_coordenadas("Xyzabc", "Mexico"))  # Debe imprimir None
+    # Pruebas rápidas del módulo
+    print(obtener_coordenadas("Salt Lake City", "Estados Unidos"))
+    print(obtener_coordenadas("Barquisimeto", "Venezuela"))
+    print(obtener_coordenadas("Xyzabc", "Mexico"))  # Debe imprimir None
