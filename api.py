@@ -1,31 +1,33 @@
-import unicodedata  # Permite limpiar tildes/acentos de textos para compararlos sin errores
-import requests # Librería externa para hacer peticiones HTTP (como pedir datos a una API)
-
-
 """
     Consulta la API Open-Meteo Geocoding para obtener 
     la latitud y longitud de una ciudad dada.
 """
+
+import unicodedata  # Permite limpiar tildes/acentos de textos para compararlos sin errores
+import requests # Librería externa para hacer peticiones HTTP (como pedir datos a una API)
+
+
+
 url = "https://geocoding-api.open-meteo.com/v1/search"
 
 def normalizar(texto):
     """
-   Prepara un texto para compararlo: minúsculas, sin espacios
+    Prepara un texto para compararlo: minúsculas, sin espacios
     extra y sin acentos.
 
     Ejemplo: ' México ' -> 'mexico'
     """
     # Quita espacios extra, pasa a minusculas y separa los acentos de las letras
     texto_sin_acentos = unicodedata.normalize("NFD", texto.strip().lower())
-   # Deja solo las letras y borra los acentos
-    return "".join(c for c in texto_sin_acentos if unicodedata.category(c) != "Mn") #!= "Mn" hace que se quede con todo lo que NO sea un acento suelta".
+    # Deja solo las letras y borra los acentos
+    return "".join(c for c in texto_sin_acentos if unicodedata.category(c) != "Mn") #!= "Mn" hace que se quede con todo lo que NO sea un acento suelta.
 
 def obtener_coordenadas(ciudad, pais):
     """
     Busca una ciudad y su país en Open-Meteo.
 
     Retorna:
-        dict: {"nombre": str, "pais": str, "lat": float, "lon": float}
+        dict: {"nombre": str, "pais": str, "lat": float, "lon": float, "timezone": str}
         None: Si la ciudad no existe o no coincide con el país indicado.
 
     Lanza:
@@ -39,7 +41,7 @@ def obtener_coordenadas(ciudad, pais):
         "format": "json",        # Indica que queremos la respuesta en formato JSON
     }
     
-# Bloque try/except para atrapar fallos de comunicación o respuestas rotas
+    # Bloque try/except para atrapar fallos de comunicación o respuestas rotas
     try:
         # Realiza la petición GET con un límite máximo de 10 segundos de espera
         respuesta = requests.get(url, params=parametros, timeout=10)

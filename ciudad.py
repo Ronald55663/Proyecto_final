@@ -8,7 +8,6 @@ from utils import calcular_distancia
 #Creamos la clase de una ciudad con sus coordenadas geográficas.
 class Ciudad:
     
-
     def __init__(self, nombre, pais, latitud, longitud, timezone="UTC"):
         """
         Inicializa una instancia de Ciudad.
@@ -19,7 +18,8 @@ class Ciudad:
          latitud (float): latitud geográfica en grados decimales.
          longitud (float): longitud geográfica en grados decimales.
          timezone (str): zona horaria de la ciudad
-"""
+        """
+
         # Guardamos cada dato como atributo del objeto
         self.nombre = nombre
         self.pais = pais
@@ -38,8 +38,8 @@ class Ciudad:
         hasta otra instancia de Ciudad, reutilizando calcular_distancia de utils.py.
         """
 
-# Utilizamos la función de utils.py para calcular la distancia
-# y evitar repetir la fórmula de Haversine.
+    # Utilizamos la función de utils.py para calcular la distancia
+    # y evitar repetir la fórmula de Haversine.
 
         return calcular_distancia(
             self.latitud,
@@ -71,7 +71,7 @@ class Ciudad:
 
     def __str__(self):
         """Devuelve un texto legible con nombre, país y coordenadas."""
-        # Formato con 2 decimales como en el ejemplo del Paso 7
+        # Formato con 2 decimales
         return f"{self.nombre}, {self.pais} ({self.latitud:.2f}, {self.longitud:.2f})"
 
 

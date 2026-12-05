@@ -76,20 +76,7 @@ def pedir_pais(tipo):
             return pais
         else:
             print("El campo no puede estar vacío. Por favor, inténtalo de nuevo.")
-"""
-# creamos la funcion para buscar un lugar utilizando la API
-def buscar_lugar(ciudad, tipo):
-    # Si la ciudad no se encuentra, se le pide al usuario que ingrese otra.
-    # iniciamos un bucle para buscar la ciudad hasta que obtengamos un resultado valido
-    while True:
-        lugar = obtener_coordenadas(ciudad)
-    # Si lugar no es None, la búsqueda funcionó y lo devolvemos.
-        if lugar:
-            return lugar
-        else:
-            print(f"Escribe otra ciudad para el {tipo}.")
-        ciudad = pedir_ciudad(tipo) 
-"""
+
 def mostrar_resumen(origen, destino, distancia_km, unidad_preferida):
     """Creamos la funcion que muestra el resumen estructurado del viaje con ambas unidades y tiempos"""
 
@@ -343,7 +330,7 @@ def main():
     # la bienvenida se imprime una sola vez al inicio del programa.
     print("*** Calculadora de Distancias ***")
 
-# Unidad por defecto del proyecto (en kilómetros)
+    # Unidad por defecto del proyecto (en kilómetros)
     unidad_preferida = "km"
 
     # Bucle principal del menú hasta que el usuario elija salir
@@ -369,7 +356,7 @@ def main():
             except Exception as error:
                 print(f"Ocurrió un error inesperado en destinos múltiples: {error}")
         elif opcion == "4":
-            unidad_preferida = pedir_unidad() #Llama a pedir_unidad(), que devuelve "Kilometros" o "millas", y guarda ese valor en unidad_preferida.
+            unidad_preferida = pedir_unidad() #Llama a pedir_unidad(), que devuelve "Km" o "millas", y guarda ese valor en unidad_preferida.
             print(f"Unidad actualizada a: {unidad_preferida}")
         elif opcion == "5":
             print("\n¡Gracias por usar nuestro programa! ¡Esperamos sea de tu agrado!")

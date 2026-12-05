@@ -1,3 +1,5 @@
+"""Funciones utilitarias para cálculos de distancia (Haversine), conversión de unidades y tiempos de viaje."""
+
 import math
 # investigamos la velocidad promedio de un avion comercial y colocamos la maxima, 
 # agregamos velocidad estandar del auto 
@@ -41,12 +43,11 @@ def calcular_tiempo_viaje(distancia_km, velocidad):
     return distancia_km / velocidad
 
 def formatear_tiempo(horas):
-    """Creamos funcion para darle formato al tiempo en horas y minutos """
+    """Creamos funcion para darle formato al tiempo en horas y minutos
 
-    """
-    Convierte horas decimales a texto 'X h Y min'.
+        Convierte horas decimales a texto 'X h Y min'.
 
-    Ejemplo: 3.5 -> '3 h 30 min'
+        Ejemplo: 3.5 -> '3 h 30 min'
     """
     total_minutos = round(horas * 60)       # redondeamos primero a minutos enteros
     h, m = divmod(total_minutos, 60)        # así nunca aparece '60 min'
